@@ -40,7 +40,7 @@ type GalleryItem = {
   image: string;
 };
 
-const logo = '/11143e256632943.6ac24b73bdfad.webp';
+const logo = '/eagle-eye-logo.webp';
 const phone = '941-920-0638';
 const phoneLink = 'tel:+19419200638';
 const email = 'cobra89851@yahoo.com';
