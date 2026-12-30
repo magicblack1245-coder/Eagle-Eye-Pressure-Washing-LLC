@@ -214,8 +214,15 @@ function Header({ menuOpen, setMenuOpen, onNavigate }: { menuOpen: boolean; setM
     ['Gallery', '/gallery'],
     ['Contact', '/contact'],
   ];
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   return (
-    <header className="site-header">
+    <header className={scrolled || menuOpen ? 'site-header is-solid' : 'site-header'}>
       <div className="container header-inner">
         <button className="brand" onClick={() => onNavigate('/')} aria-label="Go to homepage">
           <img src={logo} alt="Eagle Eye Pressure Washing LLC" />
@@ -268,15 +275,16 @@ function BackToTop() {
 function HomePage({ onNavigate }: { onNavigate: (path: string) => void }) {
   return <>
     <section className="hero hero-home">
-      <div className="hero-glow" /><div className="hero-rings" />
+      <div className="hero-swell" /><Leaf className="leaf-hero-a" /><Leaf className="leaf-hero-b" />
       <div className="container hero-grid">
         <div className="hero-copy"><span className="eyebrow eyebrow-blue"><span className="eyebrow-dot" /> Bradenton, Florida · Local service</span><h1>Make your property <em>look its best.</em></h1><p>Professional pressure washing and thoughtful home improvement services from a team that treats every surface like it matters.</p><div className="hero-buttons"><button className="button button-blue" onClick={() => onNavigate('/contact')}>Request a free quote <ArrowUpRight size={17} /></button><a className="button button-ghost" href={phoneLink}>Call {phone} <Phone size={16} /></a></div><div className="hero-trust"><div className="trust-avatars"><span>E</span><span>EE</span><span>FL</span></div><span><strong>Built for the details.</strong><br />Serving homes across Bradenton.</span></div></div>
         <div className="hero-visual"><div className="hero-image-frame"><img src={stockImages.house} alt="Professional exterior cleaning at a Florida home" /></div><div className="hero-badge"><Droplets size={19} /><span><strong>Clean start.</strong><small>Visible difference</small></span></div><div className="hero-stat"><span>01</span><b>Exterior care<br />with intention</b></div></div>
       </div>
       <div className="hero-marquee"><span>HOUSE WASHING</span><i /> <span>DRIVEWAY CLEANING</span><i /> <span>HOME IMPROVEMENT</span><i /> <span>BRADENTON, FL</span></div>
+      <Wave />
     </section>
-    <section className="section section-light services-preview"><div className="container"><SectionIntro eyebrow="One reliable team" title={<>A cleaner outside.<br /><span>A better home inside.</span></>} copy="From the first look at your driveway to the last detail inside your home, Eagle Eye brings a practical, polished approach to the work that keeps your property feeling cared for." /><div className="service-grid">{services.map((service, index) => <ServiceCard service={service} index={index} key={service.title} onNavigate={onNavigate} />)}</div></div></section>
-    <section className="section section-navy showcase"><div className="container"><SectionIntro dark eyebrow="The Eagle Eye standard" title={<>Clean surfaces. <span>Clear difference.</span></>} copy="Pressure washing should do more than remove buildup. It should make the whole property feel more considered." /><div className="before-after"><div className="ba-image"><img src="/image copy 2.png" alt="Driveway before professional cleaning" /><span>Before</span></div><div className="ba-image"><img src="/image.png" alt="Driveway after professional cleaning" /><span>After</span></div><div className="ba-center"><Waves size={18} /><b>Surface<br />refresh</b><small>Driveway care</small></div></div><button className="button button-outline-light centered-button" onClick={() => onNavigate('/gallery')}>Explore the project gallery <ArrowRight size={16} /></button></div></section>
+    <section className="section section-light services-preview"><Leaf className="leaf-left" /><Leaf className="leaf-right" /><div className="container"><SectionIntro eyebrow="One reliable team" title={<>A cleaner outside.<br /><span>A better home inside.</span></>} copy="From the first look at your driveway to the last detail inside your home, Eagle Eye brings a practical, polished approach to the work that keeps your property feeling cared for." /><div className="service-grid">{services.map((service, index) => <ServiceCard service={service} index={index} key={service.title} onNavigate={onNavigate} />)}</div></div></section>
+    <section className="section section-navy showcase"><Leaf className="leaf-left" /><Leaf className="leaf-right" /><div className="container"><SectionIntro dark eyebrow="The Eagle Eye standard" title={<>Clean surfaces. <span>Clear difference.</span></>} copy="Pressure washing should do more than remove buildup. It should make the whole property feel more considered." /><div className="before-after"><div className="ba-image"><img src="/image copy 2.png" alt="Driveway before professional cleaning" /><span>Before</span></div><div className="ba-image"><img src="/image.png" alt="Driveway after professional cleaning" /><span>After</span></div><div className="ba-center"><Waves size={18} /><b>Surface<br />refresh</b><small>Driveway care</small></div></div><button className="button button-outline-light centered-button" onClick={() => onNavigate('/gallery')}>Explore the project gallery <ArrowRight size={16} /></button></div></section>
     <section className="section section-light split-section"><div className="container split-grid"><div className="split-copy"><span className="eyebrow">Why Eagle Eye</span><h2>A steady hand for the <span>big picture.</span></h2><p>Exterior cleaning and home improvement are connected by one thing: attention. We keep the process clear, the communication direct, and the result focused on your property.</p><ul className="check-list"><li><CircleCheck size={18} /> Multiple property maintenance services</li><li><CircleCheck size={18} /> Local Bradenton service and support</li><li><CircleCheck size={18} /> Clear next steps from quote to project</li></ul><button className="text-link" onClick={() => onNavigate('/about')}>Learn more about Eagle Eye <ArrowRight size={16} /></button></div><div className="split-visual"><img src="/image copy.png" alt="Clean residential walkway after service" /><div className="image-note"><span>02</span><strong>Details make<br />the difference.</strong></div></div></div></section>
     <Process onNavigate={onNavigate} /><FAQ />
     <CTA onNavigate={onNavigate} />
@@ -345,7 +353,20 @@ function PrivacyPage({ onNavigate }: { onNavigate: (path: string) => void }) {
 }
 
 function PageHero({ eyebrow, title, copy, image }: { eyebrow: string; title: ReactNode; copy: string; image: string }) {
-  return <section className="page-hero"><div className="page-hero-lines" /><div className="container page-hero-grid"><div><span className="eyebrow eyebrow-blue"><span className="eyebrow-dot" /> {eyebrow}</span><h1>{title}</h1><p>{copy}</p></div><div className="page-hero-image"><img src={image} alt="Eagle Eye service" /><div className="hero-image-label"><span>EE / 2026</span><strong>Clean work<br />for real homes.</strong></div></div></div></section>;
+  return <section className="page-hero"><div className="page-hero-lines" /><div className="container page-hero-grid"><div><span className="eyebrow eyebrow-blue"><span className="eyebrow-dot" /> {eyebrow}</span><h1>{title}</h1><p>{copy}</p></div><div className="page-hero-image"><img src={image} alt="Eagle Eye service" /><div className="hero-image-label"><span>EE / 2026</span><strong>Clean work<br />for real homes.</strong></div></div></div><Leaf className="leaf-hero-b" /><Wave /></section>;
+}
+
+function Wave() {
+  return (
+    <svg className="wave" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+      <path className="wave-back" d="M0 70C170 10 330 40 500 100s330 70 520 10 300-60 420-10v80H0Z" />
+      <path className="wave-front" d="M0 120C110 40 270 45 430 100s320 75 520 25 350-70 490 5v50H0Z" />
+    </svg>
+  );
+}
+
+function Leaf({ className }: { className: string }) {
+  return <span className={`leaf ${className}`} aria-hidden="true" />;
 }
 
 function SectionIntro({ eyebrow, title, copy, dark = false }: { eyebrow: string; title: ReactNode; copy: string; dark?: boolean }) {
